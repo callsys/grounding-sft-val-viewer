@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Qwen3.5-9B grounding SFT：验证集结果</title>
+<link rel="stylesheet" href="style.css?v=202612031224">
+</head>
+<body>
+<header>
+  <h1>Qwen3.5-9B grounding SFT：验证集结果</h1>
+  <p class="sub">500 道留出的 grounding 验证题（每题一张图）。比较三组回答：清洗前的 Kimi 原始回答、训练前的 Qwen3.5-9B、训练后的 Qwen3.5-9B（第 740 步）。</p>
+</header>
+<main>
+  <section>
+    <h2>总体结果（500 道验证题）</h2>
+    <div id="summary"></div>
+    <p class="note" id="paired"></p>
+    <p class="note">判分：框题预测框与标注框 IoU ≥ 0.5 算对，点题预测点落在标注框内算对；没有给出答案或答案无法解析算错。Qwen 两组为 thinking 开启、temperature 1.0、每题采样一次、最多 16,384 个输出 token；500 题的准确率约有 ±2 个百分点的采样误差。</p>
+  </section>
+  <section>
+    <h2>按坐标形式</h2>
+    <div id="byform"></div>
+  </section>
+  <section>
+    <h2>逐题查看</h2>
+    <div class="filters">
+      <label>结果 <select id="fOutcome"></select></label>
+      <label>坐标形式 <select id="fForm"></select></label>
+      <label>数据集 <select id="fDataset"></select></label>
+      <label>搜索题面 <input id="fText" type="search" placeholder="关键词"></label>
+      <span id="count" class="note"></span>
+    </div>
+    <div class="browser">
+      <ol id="list"></ol>
+      <article id="detail"></article>
+    </div>
+  </section>
+</main>
+<script src="app.js?v=202612031224"></script>
+</body>
+</html>
